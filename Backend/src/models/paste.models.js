@@ -1,8 +1,7 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
-const pasteSchema = new mongoose.Schema({
-
-    title:{
+const pasteSchema = mongoose.Schema({
+    tiltle:{
         type: String,
         required: true
     },
@@ -12,10 +11,9 @@ const pasteSchema = new mongoose.Schema({
     },
     user:{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
-    }  
+        ref: User
+    }
+},{timestamps: true});
 
-},{timestamps: true})
 
-export const Paste = mongoose.model("Paste", pasteSchema)
+export const Paste = mongoose.model("Paste", pasteSchema);

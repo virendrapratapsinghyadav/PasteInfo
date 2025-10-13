@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { addToPastes, updateToPastes } from '../redux/pasteSlice';
 import { useSelector } from 'react-redux';
+import User from './user/user';
 
 const Home = () => {
  
@@ -83,6 +84,9 @@ const Home = () => {
       rows={20}
       className='p-2 border rounded-md mt-2 w-full'
       />
+    </div>
+    <div>
+      <User/>
     </div>
     </div>
   )

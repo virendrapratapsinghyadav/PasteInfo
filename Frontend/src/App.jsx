@@ -4,6 +4,7 @@ import Paste from './components/Paste'
 import ViewPaste from './components/ViewPaste'
 import Navbar from './components/Navbar'
 import './App.css'
+import User from './components/user/user'
 
 const router = createBrowserRouter([
   {
