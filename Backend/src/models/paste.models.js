@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const pasteSchema = mongoose.Schema({
-    tiltle:{
+    title:{
         type: String,
         required: true
     },
@@ -11,7 +11,8 @@ const pasteSchema = mongoose.Schema({
     },
     user:{
         type: mongoose.Schema.Types.ObjectId,
-        ref: User
+        ref: "User",
+        required: true
     }
 },{timestamps: true});
 

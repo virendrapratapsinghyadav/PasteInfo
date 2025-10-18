@@ -1,8 +1,10 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import mongoose from "mongoose";
 import apiError from "../utils/apiError.js";
 import apiResponse from "../utils/apiResponse.js";
-import UserModel from "../models/user.models";
+import UserModel, { User } from "../models/user.models.js";
+import PasteModel from "../models/paste.models.js"
 
 
 
@@ -29,6 +31,7 @@ const setTokenCookies = (res, accessToken, refreshToken) => {
   });
 };
 
+//SignUp controller
 const signUp = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -69,6 +72,7 @@ const signUp = async (req, res) => {
   }
 };
 
+//Login controller
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -109,4 +113,52 @@ const login = async (req, res) => {
   }
 };
 
-export { signUp, login };
+//Logout controller
+const logout = async(req, res)=>{
+    UserModel.findByIdAndUpdate(
+        req.user._id,
+        {
+            $set:{
+                refreshToken: undefined
+            }
+        }
+    )
+    const options = {
+        httpOnly: true,
+        secure: true,
+        sameSite: "Strict"
+    }
+
+    res.status(200)
+    .clearCookie()
+    .json(new apiResponse(200,{},"User logged out"))
+}
+
+//Get Profile controller
+const getProfile =async(req, res)=>{
+  try {
+    const user =  await UserModel.findById(req.user._id).selecct("-password -refreshToken");
+    if(!user){
+      throw new apiError(404, "User not found");
+    }
+    const totalPastes = await PasteModel.countDocuments({user: req.user._id});
+
+    res.status(200).json(
+      new apiResponse(200,
+        {
+          user:{
+            name: user.name,
+            email: user.email,
+            totalPastes,
+          },
+        },
+        "User profile retrieved successfully"
+      )
+    );
+  } catch (error) {
+    throw new apiError(500, "Failed to retrieve user profile.")
+  }
+}
+
+
+export { signUp, login, logout, getProfile };
