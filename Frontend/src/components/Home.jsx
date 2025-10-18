@@ -3,7 +3,6 @@ import { useDispatch } from 'react-redux';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { addToPastes, updateToPastes } from '../redux/pasteSlice';
 import { useSelector } from 'react-redux';
-import User from './user/user';
 
 const Home = () => {
  
@@ -60,36 +59,37 @@ const Home = () => {
 
 
   return (
-    <div>
-      <div className='flex gap-5 items-center'>
+  <div className="flex flex-col items-center justify-center min-h-screen px-4">
+    {/* Title + Button */}
+    <div className="flex flex-col sm:flex-row gap-5 items-center justify-center w-full max-w-2xl">
       <input 
-      type="text" 
-      placeholder='Enter your title here...'
-      value={title}
-      onChange={(e)=>setTitle(e.target.value)}
-      className='p-2 border rounded-md mt-2'
+        type="text" 
+        placeholder="Enter your title here..."
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        className="p-2 border rounded-md mt-2 w-full sm:w-auto flex-1"
       />
       <button 
-      className='text-black p-2 border rounded-md mt-2'
-      onClick={CreatePaste}
+        className="bg-blue-500 text-white p-2 rounded-md mt-2"
+        onClick={CreatePaste}
       >
-        {pasteId?'Update Paste':'Create Paste'}
+        {pasteId ? "Update Paste" : "Create Paste"}
       </button>
     </div>
-    <div>
+
+    {/* Textarea */}
+    <div className="w-full max-w-2xl mt-4">
       <textarea
-      value={value}
-      placeholder='Enter your Paste here....'
-      onChange={(e)=>{setValue(e.target.value)}}
-      rows={20}
-      className='p-2 border rounded-md mt-2 w-full'
+        value={value}
+        placeholder="Enter your Paste here...."
+        onChange={(e) => setValue(e.target.value)}
+        rows={20}
+        className="p-2 border rounded-md w-full"
       />
     </div>
-    <div>
-      <User/>
-    </div>
-    </div>
-  )
+  </div>
+);
+
 }
 
 export default Home
